@@ -912,10 +912,10 @@ export function padRight(str: string, len: number, ch?: string) {
 }
 
 export function remove(str: string, startIndex: number, count?: number) {
-  if (startIndex >= str.length) {
-    throw new Exception("startIndex must be less than length of string");
+  if (startIndex < 0 || startIndex > str.length) {
+    throw new Exception("startIndex must be between zero and the length of the string.");
   }
-  if (typeof count === "number" && (startIndex + count) > str.length) {
+  if (typeof count === "number" && (count < 0 || startIndex + count > str.length)) {
     throw new Exception("Index and count must refer to a location within the string.");
   }
   return str.slice(0, startIndex) + (typeof count === "number" ? str.substr(startIndex + count) : "");

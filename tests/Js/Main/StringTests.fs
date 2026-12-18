@@ -1767,6 +1767,14 @@ let tests = testList "Strings" [
         |> equal ""
         "abcd".Remove(0,0)
         |> equal "abcd"
+        "abc".Remove(3) |> equal "abc"
+        "abc".Remove(3, 0) |> equal "abc"
+        "".Remove(0) |> equal ""
+        "".Remove(0, 0) |> equal ""
+        throwsAnyError <| fun () -> "abc".Remove(-1) |> ignore
+        throwsAnyError <| fun () -> "abc".Remove(4) |> ignore
+        throwsAnyError <| fun () -> "abc".Remove(3, -1) |> ignore
+        throwsAnyError <| fun () -> "abc".Remove(3, 1) |> ignore
 
     testCase "String.Insert work" <| fun () ->
         "foobar".Insert(3, " is ")
